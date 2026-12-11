@@ -70,12 +70,6 @@ nav { display: flex; align-items: center; gap: 1.5rem; }
 .hero-figure img, .product-figure img { filter: grayscale(1); }
 figcaption { padding: .67rem .9rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .83rem; }
 
-.callouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
-.callout { padding: 1rem clamp(.75rem, 2.5vw, 2rem); }
-.callout:first-child { padding-left: 0; }
-.callout + .callout { border-left: 1px solid var(--rule); }
-.callout dt { font-size: .88rem; color: var(--muted); }
-.callout dd { font-weight: 660; font-size: 1.05rem; letter-spacing: -.015em; margin-top: .18rem; }
 
 .section { padding-block: clamp(3rem, 6.8vw, 6rem); }
 .split, .contact { display: grid; grid-template-columns: 1fr 1.04fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
@@ -124,10 +118,6 @@ main p:not(.eyebrow) { color: var(--muted); }
   .button-small { min-height: 2.65rem; padding-inline: .65rem; }
   .hero-grid { padding-top: 2.5rem; }
   .actions .button { flex-grow: 1; }
-  .callouts { grid-template-columns: 1fr; }
-  .callout, .callout:first-child { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: .7rem 0; }
-  .callout + .callout { border-left: 0; border-top: 1px solid var(--rule); }
-  .callout dd { text-align: right; }
   .evaluation-grid { grid-template-columns: 1fr; }
   .evaluation-grid { gap: 1rem; }
   .inquiry-options li { grid-template-columns: 1fr; }
