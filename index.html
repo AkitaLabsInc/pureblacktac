@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="tak">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,12 +8,13 @@
   <title>PureblackTAC | Self-hosted TAK collaboration</title>
   <link rel="canonical" href="https://akitalabsinc.github.io/pureblacktac/">
   <link rel="icon" href="./images/pureblack-logo.jpeg" type="image/jpeg">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=console-preview">
+  <script src="./console-preview.js" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="PureblackTAC">
   <meta property="og:description" content="Self-hosted TAK server for ATAK and WinTAK with a live common operating picture, GeoChat, mission data packages, and client certificates. Runs on Linux and BSD.">
   <meta property="og:url" content="https://akitalabsinc.github.io/pureblacktac/">
-  <meta property="og:image" content="https://akitalabsinc.github.io/pureblacktac/images/console-overview.webp">
+  <meta property="og:image" content="https://akitalabsinc.github.io/pureblacktac/images/console-overview-secure.png">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -23,7 +24,7 @@
   "applicationCategory": "CommunicationApplication",
   "operatingSystem": "Linux, OpenBSD, FreeBSD, NetBSD",
   "url": "https://akitalabsinc.github.io/pureblacktac/",
-  "screenshot": "https://akitalabsinc.github.io/pureblacktac/images/console-overview.webp",
+  "screenshot": "https://akitalabsinc.github.io/pureblacktac/images/console-overview-secure.png",
   "featureList": [
     "Cursor on Target routing over TLS",
     "Browser common operating picture",
@@ -43,83 +44,144 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a class="brand" href="./"><img class="brand-logo" src="./images/pureblack-logo.jpeg" width="40" height="40" alt="">PureblackTAC</a>
+      <a class="brand" href="./">
+        <img class="brand-logo" src="./images/pureblack-logo.jpeg" width="40" height="40" alt="">
+        PureblackTAC
+      </a>
       <nav aria-label="Main navigation">
-        <a class="header-detail" href="#how-it-works">How it works</a>
-        <a class="button button-outline button-small" href="#inquire">Contact sales</a>
+        <a class="nav-detail" href="#how-it-works">Capabilities</a>
+        <a class="nav-detail" href="#deployment">Deployment</a>
+        <a class="button button-outline nav-contact" href="#inquire">Contact sales</a>
       </nav>
     </div>
   </header>
-  <main id="main">
+
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Self-hosted TAK server</p>
-          <h1 id="headline">Your TAK network.<br><em>Your infrastructure.</em></h1>
-          <p class="intro">Connect ATAK and WinTAK, coordinate on a shared map, and see client activity from a browser console you host.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#inquire">Request a demo or quote</a>
-            <a class="button button-outline" href="#how-it-works">See how it works</a>
+          <h1 id="headline"><span>Your TAK network.</span> <em>Your infrastructure.</em></h1>
+          <p class="intro">Connect ATAK and WinTAK, coordinate on a shared map, and manage mission chat and data packages from a browser console you host.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#inquire">Request a demo <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#how-it-works">Explore capabilities <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="hero-figure">
-          <img src="./images/console-overview.webp" alt="PureblackTAC operations console showing client connections, inbound traffic, and storage status" width="1540" height="1080" fetchpriority="high">
-          <figcaption>PureblackTAC operations console</figcaption>
-        </figure>
+
+        <div class="console-preview" aria-label="PureblackTAC console preview">
+          <div class="preview-tabs" role="tablist" aria-label="Console views" hidden>
+            <button id="overview-tab" type="button" role="tab" aria-selected="true" aria-controls="overview-panel">Overview</button>
+            <button id="map-tab" type="button" role="tab" aria-selected="false" aria-controls="map-panel" tabindex="-1">Shared map</button>
+            <button id="chat-tab" type="button" role="tab" aria-selected="false" aria-controls="chat-panel" tabindex="-1">Mission Chat</button>
+          </div>
+          <figure class="preview-panel" id="overview-panel">
+            <img src="./images/console-overview-secure.png" alt="PureblackTAC operations console showing connected clients, traffic, mutual TLS, and PostgreSQL persistence" width="1440" height="900" fetchpriority="high">
+            <figcaption>
+              <div>
+                <strong>PureblackTAC operations console</strong>
+                <span>Monitor client activity, transport security, and persistence.</span>
+              </div>
+              <a href="./images/console-overview-secure.png" target="_blank" rel="noopener" aria-label="View operations console screenshot at full size">View full size <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <figure class="preview-panel" id="map-panel">
+            <img src="./images/common-operating-picture.png" alt="PureblackTAC common operating picture showing field positions, geographic markers, and a route on the offline overlay" width="1540" height="1080" loading="lazy">
+            <figcaption>
+              <div>
+                <strong>Common operating picture</strong>
+                <span>See client positions and mission markers together.</span>
+              </div>
+              <a href="./images/common-operating-picture.png" target="_blank" rel="noopener" aria-label="View shared map screenshot at full size">View full size <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <figure class="preview-panel" id="chat-panel">
+            <img src="./images/mission-chat.webp" alt="PureblackTAC Mission Chat showing rooms, a message composer, and conversation history" width="1540" height="1080" loading="lazy">
+            <figcaption>
+              <div>
+                <strong>Mission Chat</strong>
+                <span>Follow rooms, messages, and mission activity.</span>
+              </div>
+              <a href="./images/mission-chat.webp" target="_blank" rel="noopener" aria-label="View Mission Chat screenshot at full size">View full size <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
-    <section class="wrap section split" id="how-it-works" aria-labelledby="workflow-title">
-      <div>
-        <h2 id="workflow-title">From client connection to a shared picture</h2>
-        <ol class="steps">
-          <li><div><h3>Connect your TAK clients.</h3><p>Enroll authorized clients with certificates and route Cursor on Target events through your server.</p></div></li>
-          <li><div><h3>Coordinate in the browser.</h3><p>Follow the live common operating picture (COP), participate in GeoChat, and find mission data packages from the operations console.</p></div></li>
-          <li><div><h3>Operate it on your terms.</h3><p>Manage users and groups, handle mission packages, and choose how to configure persistence and backups for your deployment.</p></div></li>
-        </ol>
+
+    <section class="wrap section operations" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="section-lead">
+        <h2 id="workflow-title">One shared operating picture</h2>
+        <p>See what field teams see and manage the server that brings those updates together.</p>
       </div>
-      <figure class="product-figure">
-        <img src="./images/mission-chat.webp" alt="PureblackTAC Mission Chat showing rooms and conversation history" width="1540" height="1080" loading="lazy">
-        <figcaption>Mission Chat</figcaption>
-      </figure>
+      <dl class="operations-list">
+        <div>
+          <dt>Connect your TAK clients</dt>
+          <dd>Enroll ATAK and WinTAK clients with certificates. Route Cursor on Target events through your server over TLS.</dd>
+        </div>
+        <div>
+          <dt>Coordinate from the browser</dt>
+          <dd>Follow positions on the shared map, take part in GeoChat, and upload, search, or retrieve mission data packages.</dd>
+        </div>
+        <div>
+          <dt id="mesh-sync-title">Bring radio positions onto the map</dt>
+          <dd>Use <a href="../akita-meshtak/">Akita MeshTAK</a> to bring field radio positions into PureblackTAC. Shared markers update in place, and a clear reaches connected clients and clients that reconnect.</dd>
+        </div>
+      </dl>
     </section>
-    <section class="wrap section" aria-labelledby="mesh-sync-title">
-      <h2 id="mesh-sync-title">Keep field and server maps in sync</h2>
-      <p>Connect <a href="../akita-meshtak/">Akita MeshTAK</a> to relay radio positions from ATAK into the PureblackTAC common operating picture. Shared markers update in place. A clear follows the marker to connected clients and is replayed when they reconnect.</p>
-    </section>
-    <section class="evaluation section" aria-labelledby="evaluation-title">
-      <div class="wrap">
-        <div class="evaluation-intro">
+
+    <section class="deployment" id="deployment" aria-labelledby="evaluation-title">
+      <div class="wrap section">
+        <div class="deployment-heading">
           <h2 id="evaluation-title">Scope your deployment</h2>
-          <p>Start with a small deployment to check client enrollment, maps, and mission chat. Run a tabletop exercise with incident assignments, bilingual reports, and offline recovery.</p>
+          <p>Start with a few clients to verify enrollment, maps, and mission chat. Plan how you’ll manage users, groups, mission history, and backups before adding sites.</p>
         </div>
-        <div class="evaluation-grid">
-          <article><h3>Client onboarding</h3><p>Plan certificate issuance, rotation, and access for your ATAK and WinTAK users.</p></article>
-          <article><h3>Supported operating systems</h3><p>PureblackTAC runs on Linux, OpenBSD, FreeBSD, and NetBSD. The BSD installers configure native rc.d services, and NetBSD uses pkgsrc for dependencies.</p></article>
-          <article><h3>Deployment support</h3><p>Ask about setup, rollout, and ongoing support for the number of sites and clients you operate.</p></article>
-        </div>
+        <dl class="deployment-list">
+          <div>
+            <dt>Host operating systems</dt>
+            <dd>
+              <strong>Linux, OpenBSD, FreeBSD, and NetBSD</strong>
+              <p>BSD installers configure native rc.d services. On NetBSD, dependencies use pkgsrc.</p>
+            </dd>
+          </div>
+          <div>
+            <dt>Client onboarding</dt>
+            <dd>Plan certificate issuance, rotation, and access for the ATAK and WinTAK clients you operate.</dd>
+          </div>
+          <div>
+            <dt>Field evaluation</dt>
+            <dd>Test client connectivity, package exchange, and reconnect behavior. Use the optional incident workspaces for an exercise with assignments, bilingual reports, and offline recovery.</dd>
+          </div>
+        </dl>
       </div>
     </section>
-    <section class="wrap section contact" id="inquire" aria-labelledby="contact-title">
-      <div class="contact-copy">
-        <h2 id="contact-title">Discuss your TAK deployment</h2>
-        <p>Tell us what you’re running today, roughly how many clients need to connect, and where you want to host the server.</p>
-      </div>
-      <div class="form-panel">
-        <ul class="inquiry-options" aria-label="Sales inquiry options">
-          <li><div><h3>Demo</h3><p>See how it fits your workflow.</p></div><a class="button button-primary" href="mailto:info@akitaengineering.com?subject=PureblackTAC%20demo%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20demo%20for%20PureblackTAC.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20see%3F%0D%0A%0D%0AThank%20you.">Request a demo</a></li>
-          <li><div><h3>Pilot</h3><p>Evaluate the product with your team.</p></div><a class="button button-outline" href="mailto:info@akitaengineering.com?subject=PureblackTAC%20pilot%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20pilot%20for%20PureblackTAC.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20test%2C%20and%20when%3F%0D%0A%0D%0AThank%20you.">Discuss a pilot</a></li>
-          <li><div><h3>Quote</h3><p>Discuss licensing and support.</p></div><a class="button button-outline" href="mailto:info@akitaengineering.com?subject=PureblackTAC%20quote%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20quote%20for%20PureblackTAC.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AHow%20many%20users%2C%20stations%2C%20or%20sites%20would%20the%20quote%20cover%3F%0D%0A%0D%0AThank%20you.">Request a quote</a></li>
-        </ul>
-        <p class="inquiry-email">The links open your email app. You can also email <a href="mailto:info@akitaengineering.com?subject=PureblackTAC%20sales%20inquiry">info@akitaengineering.com</a> directly.</p>
+
+    <section class="wrap section" id="inquire" aria-labelledby="contact-title">
+      <div class="inquiry">
+        <div class="inquiry-copy">
+          <h2 id="contact-title">Discuss your TAK deployment</h2>
+          <p>Tell us what you’re running today, how many clients need to connect, and where you want to host the server.</p>
+        </div>
+        <div class="inquiry-links">
+          <ul class="inquiry-options" aria-label="Sales inquiry options">
+            <li><a class="button button-primary" href="mailto:info@akitaengineering.com?subject=PureblackTAC%20demo%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20demo%20for%20PureblackTAC.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20see%3F%0D%0A%0D%0AThank%20you.">Request a demo <span aria-hidden="true">↗</span></a></li>
+            <li><a class="button button-outline" href="mailto:info@akitaengineering.com?subject=PureblackTAC%20pilot%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20pilot%20for%20PureblackTAC.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20test%2C%20and%20when%3F%0D%0A%0D%0AThank%20you.">Discuss a pilot <span aria-hidden="true">↗</span></a></li>
+            <li><a class="button button-outline" href="mailto:info@akitaengineering.com?subject=PureblackTAC%20quote%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20quote%20for%20PureblackTAC.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AHow%20many%20users%2C%20stations%2C%20or%20sites%20would%20the%20quote%20cover%3F%0D%0A%0D%0AThank%20you.">Request a quote <span aria-hidden="true">↗</span></a></li>
+          </ul>
+          <p class="inquiry-email">These links open your email app. You can also write to <a href="mailto:info@akitaengineering.com?subject=PureblackTAC%20sales%20inquiry">info@akitaengineering.com</a>.</p>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="wrap footer">
-    <div>
-      <p class="footer-company">Akita Labs Inc.</p>
-      <address>4551 Zimmerman Avenue<br>Niagara Falls, ON, Canada</address>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-company">Akita Labs Inc.</p>
+        <address>4551 Zimmerman Avenue<br>Niagara Falls, ON, Canada</address>
+      </div>
+      <a href="#inquire">Contact sales</a>
     </div>
-    <a href="#inquire">Contact sales</a>
   </footer>
 </body>
 </html>
