@@ -48,7 +48,7 @@ a { color: inherit; }
 .site-header { border-bottom: 1px solid var(--rule); }
 .header-inner { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: inline-flex; gap: .7rem; align-items: center; font-size: 1.1rem; font-weight: 720; letter-spacing: -.035em; text-decoration: none; }
-.monogram { width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid var(--border); border-radius: .35rem; color: var(--accent); background: var(--surface); font-family: var(--mono); font-weight: 700; font-size: .72rem; letter-spacing: -.04em; }
+.brand-logo { flex: none; width: 2.5rem; height: 2.5rem; border-radius: .4rem; }
 nav { display: flex; align-items: center; gap: 1.5rem; }
 .header-detail { color: var(--muted); font-weight: 550; text-decoration: none; font-size: .9rem; }
 .header-detail:hover, .footer a:hover { color: var(--accent); }
