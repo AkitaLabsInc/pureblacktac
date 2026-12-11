@@ -3,12 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Self-hosted TAK collaboration on Linux, OpenBSD, FreeBSD, and NetBSD. Explore PureblackTAC and request a demo, pilot, or quote.">
+  <meta name="description" content="Self-hosted TAK server for ATAK and WinTAK with a live common operating picture, GeoChat, mission data packages, and client certificates. Runs on Linux and BSD.">
   <meta name="theme-color" content="#090909">
   <title>PureblackTAC | Self-hosted TAK collaboration</title>
   <link rel="canonical" href="https://akitalabsinc.github.io/pureblacktac/">
   <link rel="icon" href="./images/pureblack-logo.jpeg" type="image/jpeg">
   <link rel="stylesheet" href="./style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PureblackTAC">
+  <meta property="og:description" content="Self-hosted TAK server for ATAK and WinTAK with a live common operating picture, GeoChat, mission data packages, and client certificates. Runs on Linux and BSD.">
+  <meta property="og:url" content="https://akitalabsinc.github.io/pureblacktac/">
+  <meta property="og:image" content="https://akitalabsinc.github.io/pureblacktac/images/console-overview.webp">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PureblackTAC",
+  "description": "Self-hosted TAK server for ATAK and WinTAK with a live common operating picture, GeoChat, mission data packages, and client certificates. Runs on Linux and BSD.",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Linux, OpenBSD, FreeBSD, NetBSD",
+  "url": "https://akitalabsinc.github.io/pureblacktac/",
+  "screenshot": "https://akitalabsinc.github.io/pureblacktac/images/console-overview.webp",
+  "featureList": [
+    "Cursor on Target routing over TLS",
+    "Browser common operating picture",
+    "Mission GeoChat",
+    "TAK data package upload, search and download",
+    "Akita MeshTAK position synchronization",
+    "PostgreSQL mission history"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Akita Labs Inc."
+  }
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,8 +63,8 @@
           </div>
         </div>
         <figure class="hero-figure">
-          <img src="./images/console-overview.webp" alt="PureblackTAC operations console with demo client connections, inbound traffic, and persistence status" width="1540" height="1080" fetchpriority="high">
-          <figcaption>PureblackTAC operations console with demo data</figcaption>
+          <img src="./images/console-overview.webp" alt="PureblackTAC operations console showing client connections, inbound traffic, and storage status" width="1540" height="1080" fetchpriority="high">
+          <figcaption>PureblackTAC operations console</figcaption>
         </figure>
       </div>
       <dl class="wrap callouts">
@@ -49,7 +78,7 @@
         <h2 id="workflow-title">From client connection to a shared picture</h2>
         <ol class="steps">
           <li><div><h3>Connect your TAK clients.</h3><p>Enroll authorized clients with certificates and route Cursor on Target events through your server.</p></div></li>
-          <li><div><h3>Coordinate in the browser.</h3><p>Follow live activity, view the common operating picture, and participate in GeoChat from the operations console.</p></div></li>
+          <li><div><h3>Coordinate in the browser.</h3><p>Follow the live common operating picture (COP), participate in GeoChat, and find mission data packages from the operations console.</p></div></li>
           <li><div><h3>Operate it on your terms.</h3><p>Manage users and groups, handle mission packages, and choose how to configure persistence and backups for your deployment.</p></div></li>
         </ol>
       </div>
@@ -57,6 +86,10 @@
         <img src="./images/mission-chat.webp" alt="PureblackTAC Mission Chat showing rooms and conversation history" width="1540" height="1080" loading="lazy">
         <figcaption>Mission Chat</figcaption>
       </figure>
+    </section>
+    <section class="wrap section" aria-labelledby="mesh-sync-title">
+      <h2 id="mesh-sync-title">Keep field and server maps in sync</h2>
+      <p>Connect <a href="../akita-meshtak/">Akita MeshTAK</a> to relay radio positions from ATAK into the PureblackTAC common operating picture. Shared markers update in place. A clear follows the marker to connected clients and is replayed when they reconnect.</p>
     </section>
     <section class="evaluation section" aria-labelledby="evaluation-title">
       <div class="wrap">
