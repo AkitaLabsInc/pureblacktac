@@ -2,8 +2,8 @@ const themeStorageKey = "pureblacktac-site-theme";
 const site = document.documentElement;
 
 try {
-  if (localStorage.getItem(themeStorageKey) === "dark") {
-    site.dataset.theme = "dark";
+  if (localStorage.getItem(themeStorageKey) === "light") {
+    site.dataset.theme = "light";
   }
 } catch {
   // The default theme is available when browser storage is blocked.
@@ -18,20 +18,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeLabel = themeToggle.querySelector(".theme-label");
   const themeSymbol = themeToggle.querySelector(".theme-symbol");
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  const lightThemeColor = themeColor.content;
+  const darkThemeColor = themeColor.content;
   const screenshots = panels.map(panel => {
     const image = panel.querySelector("img");
     return {
       image,
       fullSize: panel.querySelector('figcaption a[target="_blank"]'),
-      light: image.getAttribute("src"),
-      dark: image.dataset.darkSrc,
+      light: image.dataset.lightSrc,
+      dark: image.getAttribute("src"),
     };
   });
 
   function setSiteTheme(theme) {
     site.dataset.theme = theme;
-    themeColor.content = theme === "dark" ? themeColor.dataset.darkColor : lightThemeColor;
+    themeColor.content = theme === "light" ? themeColor.dataset.lightColor : darkThemeColor;
     const nextTheme = theme === "dark" ? "light" : "dark";
     themeSymbol.textContent = theme === "dark" ? "☀︎" : "☾";
     themeLabel.textContent = nextTheme === "light" ? "Light mode" : "Dark mode";
@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  setSiteTheme(site.dataset.theme || "light");
+  setSiteTheme(site.dataset.theme || "dark");
   themeToggle.hidden = false;
 
   function selectTab(index) {

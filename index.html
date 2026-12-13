@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Self-hosted TAK server for ATAK and WinTAK with a live common operating picture, GeoChat, mission data packages, and client certificates. Runs on Linux and BSD.">
-  <meta name="theme-color" content="#f7f7f3" data-dark-color="#090909">
+  <meta name="theme-color" content="#090909" data-light-color="#ffffff">
   <title>PureblackTAC | Self-hosted TAK collaboration</title>
   <link rel="canonical" href="https://akitalabsinc.github.io/pureblacktac/">
   <link rel="icon" href="./images/pureblack-logo.jpeg" type="image/jpeg">
-  <script src="./console-preview.js?v=theme-color"></script>
-  <link rel="stylesheet" href="./style.css?v=theme">
+  <script src="./console-preview.js?v=dark-default"></script>
+  <link rel="stylesheet" href="./style.css?v=dark-default">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PureblackTAC">
   <meta property="og:description" content="Self-hosted TAK server for ATAK and WinTAK with a live common operating picture, GeoChat, mission data packages, and client certificates. Runs on Linux and BSD.">
   <meta property="og:url" content="https://akitalabsinc.github.io/pureblacktac/">
-  <meta property="og:image" content="https://akitalabsinc.github.io/pureblacktac/images/console-overview-light.webp">
+  <meta property="og:image" content="https://akitalabsinc.github.io/pureblacktac/images/console-overview-secure.png?v=niagara-exercise">
   <meta property="og:image:alt" content="PureblackTAC Overview during a simulated Niagara Falls flood-response exercise">
   <script type="application/ld+json">
 {
@@ -25,7 +25,7 @@
   "applicationCategory": "CommunicationApplication",
   "operatingSystem": "Linux, OpenBSD, FreeBSD, NetBSD",
   "url": "https://akitalabsinc.github.io/pureblacktac/",
-  "screenshot": "https://akitalabsinc.github.io/pureblacktac/images/console-overview-light.webp",
+  "screenshot": "https://akitalabsinc.github.io/pureblacktac/images/console-overview-secure.png?v=niagara-exercise",
   "featureList": [
     "Cursor on Target routing over TLS",
     "Browser common operating picture",
@@ -53,9 +53,9 @@
         <a class="nav-detail" href="#how-it-works">Capabilities</a>
         <a class="nav-detail" href="#deployment">Deployment</a>
         <a class="button button-outline nav-contact" href="#inquire">Contact sales</a>
-        <button class="button button-outline theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
-          <span class="theme-symbol" aria-hidden="true">☾</span>
-          <span class="theme-label">Dark mode</span>
+        <button class="button button-outline theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" hidden>
+          <span class="theme-symbol" aria-hidden="true">☀︎</span>
+          <span class="theme-label">Light mode</span>
         </button>
       </nav>
     </div>
@@ -81,34 +81,34 @@
           </div>
           <p class="preview-scenario" id="preview-scenario">Simulated flood-response exercise in Niagara Falls, Ontario</p>
           <figure class="preview-panel" id="overview-panel">
-            <img src="./images/console-overview-light.webp" data-dark-src="./images/console-overview-secure.png?v=niagara-exercise" alt="PureblackTAC Overview with connected users, inbound traffic, PostgreSQL persistence, and mission data from the simulation" width="1540" height="1080" fetchpriority="high">
+            <img src="./images/console-overview-secure.png?v=niagara-exercise" data-light-src="./images/console-overview-light.webp" alt="PureblackTAC Overview with connected users, inbound traffic, PostgreSQL persistence, and mission data from the simulation" width="1540" height="1080" fetchpriority="high">
             <figcaption>
               <div>
                 <strong>PureblackTAC operations console</strong>
                 <span>24 simulated clients across four teams, 700+ position reports, and six mission packages.</span>
               </div>
-              <a href="./images/console-overview-light.webp" target="_blank" rel="noopener" aria-label="View operations console screenshot at full size">View full size <span aria-hidden="true">↗</span></a>
+              <a href="./images/console-overview-secure.png?v=niagara-exercise" target="_blank" rel="noopener" aria-label="View operations console screenshot at full size">View full size <span aria-hidden="true">↗</span></a>
             </figcaption>
           </figure>
           <figure class="preview-panel" id="map-panel">
-            <img src="./images/common-operating-picture-light.webp" data-dark-src="./images/common-operating-picture.png?v=niagara-exercise" alt="PureblackTAC Common Operating Picture with operator positions, three routes, and two geofences over a Niagara Falls street map" width="1540" height="1080" loading="lazy">
+            <img src="./images/common-operating-picture.png?v=niagara-exercise" data-light-src="./images/common-operating-picture-light.webp" alt="PureblackTAC Common Operating Picture with operator positions, three routes, and two geofences over a Niagara Falls street map" width="1540" height="1080" loading="lazy">
             <figcaption>
               <div>
                 <strong>Common operating picture</strong>
                 <span>Track operator positions, eight mission markers, three routes, and two geofences.</span>
                 <small class="map-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></small>
               </div>
-              <a href="./images/common-operating-picture-light.webp" target="_blank" rel="noopener" aria-label="View shared map screenshot at full size">View full size <span aria-hidden="true">↗</span></a>
+              <a href="./images/common-operating-picture.png?v=niagara-exercise" target="_blank" rel="noopener" aria-label="View shared map screenshot at full size">View full size <span aria-hidden="true">↗</span></a>
             </figcaption>
           </figure>
           <figure class="preview-panel" id="chat-panel">
-            <img src="./images/mission-chat-light.webp" data-dark-src="./images/mission-chat.webp?v=niagara-exercise" alt="PureblackTAC Mission Chat with exercise team rooms, position check-ins, and the live transcript" width="1540" height="745" loading="lazy">
+            <img src="./images/mission-chat.webp?v=niagara-exercise" data-light-src="./images/mission-chat-light.webp" alt="PureblackTAC Mission Chat with exercise team rooms, position check-ins, and the live transcript" width="1540" height="745" loading="lazy">
             <figcaption>
               <div>
                 <strong>Mission Chat</strong>
                 <span>32 messages across five rooms covering field check-ins, route updates, and medical coordination.</span>
               </div>
-              <a href="./images/mission-chat-light.webp" target="_blank" rel="noopener" aria-label="View Mission Chat screenshot at full size">View full size <span aria-hidden="true">↗</span></a>
+              <a href="./images/mission-chat.webp?v=niagara-exercise" target="_blank" rel="noopener" aria-label="View Mission Chat screenshot at full size">View full size <span aria-hidden="true">↗</span></a>
             </figcaption>
           </figure>
         </div>
