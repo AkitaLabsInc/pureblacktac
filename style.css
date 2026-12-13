@@ -278,15 +278,21 @@ nav {
   outline-offset: -4px;
 }
 
+.preview-scenario {
+  padding: .55rem 1.15rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .82rem;
+}
+
 .preview-panel img {
   width: 100%;
   aspect-ratio: 1540 / 1080;
   object-fit: contain;
-  filter: grayscale(1);
 }
 
-#map-panel img {
-  filter: none;
+#chat-panel img {
+  aspect-ratio: auto;
 }
 
 .preview-panel:focus-visible {
