@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeLabel = themeToggle.querySelector(".theme-label");
   const themeSymbol = themeToggle.querySelector(".theme-symbol");
   const themeColor = document.querySelector('meta[name="theme-color"]');
+  const lightThemeColor = themeColor.content;
   const screenshots = panels.map(panel => {
     const image = panel.querySelector("img");
     return {
@@ -30,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function setSiteTheme(theme) {
     site.dataset.theme = theme;
-    themeColor.content = getComputedStyle(site).getPropertyValue("--background").trim();
+    themeColor.content = theme === "dark" ? themeColor.dataset.darkColor : lightThemeColor;
     const nextTheme = theme === "dark" ? "light" : "dark";
     themeSymbol.textContent = theme === "dark" ? "☀︎" : "☾";
     themeLabel.textContent = nextTheme === "light" ? "Light mode" : "Dark mode";
