@@ -194,25 +194,6 @@ nav {
   container-type: inline-size;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: 1.1rem;
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 1.4rem;
-  border-top: 1px solid var(--accent);
-}
-
 #headline {
   --headline-size: clamp(2.4rem, 5.1vw, 5.35rem);
   font-size: var(--headline-size);
@@ -304,6 +285,10 @@ nav {
   filter: grayscale(1);
 }
 
+#map-panel img {
+  filter: none;
+}
+
 .preview-panel:focus-visible {
   outline-offset: -3px;
 }
@@ -337,6 +322,16 @@ nav {
   min-height: 2.75rem;
   color: var(--accent);
   font-weight: 700;
+}
+
+.preview-panel .map-credit {
+  display: block;
+}
+
+.preview-panel .map-credit a {
+  display: inline;
+  color: inherit;
+  font-weight: inherit;
 }
 
 .section {
